@@ -8,7 +8,7 @@ class CodigoCiiu(SQLModel):
     id_industria: int = Field(foreign_key="industriaid.id_industria")
 
 class CodigoCiiuId(CodigoCiiu, table=True):
-    __table__args__ = (
+    __table_args__ = (
         UniqueConstraint("codigo_ciiu", "id_industria", "id_pais", name="unique_id_codigo_ciiu_id_industria"),
     )
     activo: bool = Field(default=True)
