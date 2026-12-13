@@ -1,4 +1,4 @@
-from backend.endpoints import empresas, paises, ciudades, subdivisiones, industria, tipo_identificacion
+from backend.endpoints import empresas, paises, ciudades, subdivisiones, industria, tipo_identificacion, codigo_ciiu
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from backend.ErrorHander import ErroresNegocio
@@ -23,3 +23,4 @@ app.include_router(ciudades.router)
 app.include_router(subdivisiones.router)
 app.include_router(industria.router)
 app.include_router(tipo_identificacion.router)
+app.include_router(codigo_ciiu.router)
