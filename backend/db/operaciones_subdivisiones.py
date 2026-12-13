@@ -11,7 +11,7 @@ async def crear_subdivision(subdivision: Subdivisiones, session: Session) -> Sub
     try:
         return await crear_con_foreign(SubdivisionesId, {"id_pais":PaisesId}, subdivision, session)
     except IntegrityError:
-        raise DatosRepetidos([subdivision.nombre_subdivision, subdivision.id_pais])
+        raise DatosRepetidos(valores=[subdivision.nombre_subdivision, subdivision.id_pais])
 
 # operaciones get
 
