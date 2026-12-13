@@ -12,7 +12,7 @@ class Empresa(SQLModel):
     fecha_inicio_operaciones: date | None = Field(default=None)
     numero_matricula: int | None = Field(default=None)
     estado_legal_empresa: int | None = Field(default=None, foreign_key='estadoslegalesid.id_estado_legal') # estandarizacion de estados legales
-    #codigo_ciiu: int | None = Field(default=None, foreign_key='codigociiuid.id_codigo_ciiu') # estandarizacion de codigos ciiu con su descripcion
+    codigo_ciiu: int | None = Field(default=None, foreign_key='codigociiuid.id_codigo_ciiu') # estandarizacion de codigos ciiu con su descripcion
     industria: int | None = Field(default=None, foreign_key='industriaid.id_industria') # estandarizacion de tipos de industrias
     url_pagina_web: str | None  = Field(default=None)
     direccion_oficina_principal: str | None  = Field(default=None)
