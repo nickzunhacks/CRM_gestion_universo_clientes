@@ -151,7 +151,7 @@ class TestSubdivisiones:
     # 11
     def test_subdivision_repetida(self, client, session):
         colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
-        bogota = SubdivisionesId(nombre_subdivision="Distrito Capital", id_pais=1, activo=False)
+        bogota = SubdivisionesId(nombre_subdivision="Distrito Capital", id_pais=1)#, activo=False)
         session.add_all([colombia, bogota])
         session.commit()
         bogota_repetido = {"nombre_subdivision":"Distrito Capital", "id_pais":1}
