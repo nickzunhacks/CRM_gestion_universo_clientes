@@ -10,7 +10,7 @@ async def crear(tabla, datos, session: Session):
     session.refresh(nuevo)
     return nuevo
 
-async def crear_con_foreign(tabla_guardar, validaciones: dict, datos, session: Session): #dic es un clave_foranea: tabla, para saber si el valor de foranea si esta en la tabla pricipal
+async def crear_con_foreign(tabla_guardar, validaciones: dict, datos, session: Session): #dic es nombre de clave_foranea: tabla, para saber si el valor de foranea si esta en la tabla pricipal
 
     for foreign, tabla in validaciones.items():
         valor = getattr(datos, foreign)
@@ -34,7 +34,7 @@ async def buscar_uno(tabla, id: int, session: Session):
 async def mostrar_todos(tabla, session: Session):
     return session.exec(select(tabla).where(tabla.activo==True)).all()
 
-async def mostrar_por_filtro_foraneo(tabla_buscar, filtro: dict, session: Session): # dic es: valor : [columna foranea, tabla (el modelo)]
+async def mostrar_por_filtro_foraneo(tabla_buscar, filtro: dict, session: Session): # dic es: valor foranea : [columna foranea, tabla (el modelo)]
 
     # verificar que la categoria de la clave foranea si existe y no esta borrada
 
