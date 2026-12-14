@@ -1,8 +1,17 @@
-from backend.endpoints import empresas, paises, ciudades, subdivisiones, industria, tipo_identificacion, codigo_ciiu
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-from backend.ErrorHander import ErroresNegocio
+
 from backend.db.db_config import create_all_tables
+from backend.endpoints import (
+    ciudades,
+    codigo_ciiu,
+    empresas,
+    industria,
+    paises,
+    subdivisiones,
+    tipo_identificacion,
+)
+from backend.ErrorHander import ErroresNegocio
 
 app = FastAPI(lifespan=create_all_tables)
 
