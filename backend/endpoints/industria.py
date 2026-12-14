@@ -1,7 +1,15 @@
 from fastapi import APIRouter
-from backend.models import IndustriaId, Industria
-from backend.db.operaciones_industria import crear_industria, mostrar_industrias, mostrar_una_industria,mostrar_industrias_borradas, borrar_industria, restautrar_industria
+
 from backend.db.db_config import Conversation
+from backend.db.operaciones_industria import (
+    borrar_industria,
+    crear_industria,
+    mostrar_industrias,
+    mostrar_industrias_borradas,
+    mostrar_una_industria,
+    restautrar_industria,
+)
+from backend.models import IndustriaBase
 
 router = APIRouter()
 
@@ -22,7 +30,7 @@ async def get_industrias_borradas(session: Conversation):
 #-------------------------------------------------------------| POST |-------------------------------------------------------------
 
 @router.post("/industrias")
-async def post_industrias(industria: Industria, session: Conversation):
+async def post_industrias(industria: IndustriaBase, session: Conversation):
     return await crear_industria(industria, session)
 
 #-------------------------------------------------------------| UPDATE |-------------------------------------------------------------

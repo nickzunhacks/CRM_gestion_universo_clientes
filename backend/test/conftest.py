@@ -1,9 +1,11 @@
 import pytest
 from fastapi.testclient import TestClient
-from sqlmodel import create_engine, Session, SQLModel
+from sqlmodel import Session, SQLModel, create_engine
 from sqlmodel.pool import StaticPool
-from backend.main import app
+
 from backend.db.db_config import get_session
+from backend.main import app
+
 
 @pytest.fixture()
 def session():

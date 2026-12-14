@@ -1,8 +1,17 @@
 from fastapi import APIRouter
-from backend.models.Ciudades import Ciudades
+
 from backend.db.db_config import Conversation
-from backend.db.operaciones_ciudades import crear_ciudad, mostrar_ciudades, mostrar_ciudad, mostrar_ciudades_por_pais, ciudades_borradas, borrar_ciudad, restaurar_ciudad, mostrar_ciudades_por_subdivision
-from backend.helpers.validaciones_repetitivas import validacion_404
+from backend.db.operaciones_ciudades import (
+    borrar_ciudad,
+    ciudades_borradas,
+    crear_ciudad,
+    mostrar_ciudad,
+    mostrar_ciudades,
+    mostrar_ciudades_por_pais,
+    mostrar_ciudades_por_subdivision,
+    restaurar_ciudad,
+)
+from backend.models.CiudadesBase import CiudadesBase
 
 router = APIRouter()
 
@@ -32,15 +41,15 @@ async def get_ciudades_borradas(session: Conversation):
 #-------------------------------------------------------------| POST |-------------------------------------------------------------
 
 @router.post("/ciudades")
-async def post_ciudades(ciudad: Ciudades, session: Conversation):
+async def post_ciudades(ciudad: CiudadesBase, session: Conversation):
     return await crear_ciudad(ciudad, session)
 
 #-------------------------------------------------------------| UPDATE |-------------------------------------------------------------
 
 @router.post("/ciudades-borrar")
 async def ciudad_borrar(id: int, session: Conversation):
-    return validacion_404(await borrar_ciudad(id, session), "No se encontro esta ciudad para borrar")
+    return await borrar_ciudad(id, session)
 
 @router.post("/ciudad-restaurar")
 async def ciudad_restaurar(id: int, session: Conversation):
-    return validacion_404(await restaurar_ciudad(id, session), "No se encontro esta ciudad para restaurar")
+    return await restaurar_ciudad(id, session)
