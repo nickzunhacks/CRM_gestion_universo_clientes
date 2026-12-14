@@ -1,4 +1,4 @@
-from backend.models import TipoIdentificacion, TipoIdentificacionId
+from backend.models import TipoIdentificacion
 
 """
 pruebas tipos de id
@@ -17,11 +17,11 @@ pruebas tipos de id
 class TestTipoIdentificacion:
 
     def iniciar_tipo_id(self, session):
-        NIT = TipoIdentificacionId(nombre_tipo_identificacion="NIT")
-        RUC = TipoIdentificacionId(nombre_tipo_identificacion="RUC")
-        RUT = TipoIdentificacionId(nombre_tipo_identificacion="RUT")
-        LEI = TipoIdentificacionId(nombre_tipo_identificacion="LEI")
-        FOLIO_MERCANTIL = TipoIdentificacionId(nombre_tipo_identificacion="FOLIO_MERCANTIL")
+        NIT = TipoIdentificacion(nombre_tipo_identificacion="NIT")
+        RUC = TipoIdentificacion(nombre_tipo_identificacion="RUC")
+        RUT = TipoIdentificacion(nombre_tipo_identificacion="RUT")
+        LEI = TipoIdentificacion(nombre_tipo_identificacion="LEI")
+        FOLIO_MERCANTIL = TipoIdentificacion(nombre_tipo_identificacion="FOLIO_MERCANTIL")
         lista = [NIT, RUC, RUT, LEI, FOLIO_MERCANTIL]
         session.add_all([NIT, RUC, RUT, LEI, FOLIO_MERCANTIL])
         session.commit()

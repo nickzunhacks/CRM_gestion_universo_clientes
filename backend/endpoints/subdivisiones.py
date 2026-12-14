@@ -1,7 +1,16 @@
 from fastapi import APIRouter
-from backend.models.Subdivisiones import Subdivisiones
-from backend.db.operaciones_subdivisiones import crear_subdivision, mostrar_subdivisiones, mostrar_una_subdivision, mostrar_subdivisiones_borradas, borrar_subdivision, restaurar_subdivision, mostrar_subdivisiones_pais
+
 from backend.db.db_config import Conversation
+from backend.db.operaciones_subdivisiones import (
+    borrar_subdivision,
+    crear_subdivision,
+    mostrar_subdivisiones,
+    mostrar_subdivisiones_borradas,
+    mostrar_subdivisiones_pais,
+    mostrar_una_subdivision,
+    restaurar_subdivision,
+)
+from backend.models.SubdivisionesBase import SubdivisionesBase
 
 router = APIRouter()
 
@@ -26,7 +35,7 @@ async def get_subdivisiones_pais(pais: int, session: Conversation):
 #-------------------------------------------------------------| POST |-------------------------------------------------------------
 
 @router.post("/subdivisiones")
-async def post_subdivision(subdivision: Subdivisiones, session: Conversation):
+async def post_subdivision(subdivision: SubdivisionesBase, session: Conversation):
     return await crear_subdivision(subdivision, session)
 
 #-------------------------------------------------------------| UPDATE |-------------------------------------------------------------

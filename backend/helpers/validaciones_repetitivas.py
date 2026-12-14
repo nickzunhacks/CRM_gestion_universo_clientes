@@ -1,5 +1,6 @@
 from fastapi import HTTPException
 
+
 def validacion_404(resultado, mensaje: str):
     if not resultado:
         raise HTTPException(status_code=404, detail=mensaje)

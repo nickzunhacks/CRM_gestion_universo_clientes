@@ -1,11 +1,12 @@
-from sqlmodel import SQLModel, Field
 from sqlalchemy import UniqueConstraint
+from sqlmodel import Field, SQLModel
 
-class Paises(SQLModel):
+
+class PaisesBase(SQLModel):
     nombre_pais : str = Field(...)
     nombre_subdivisiones : str = Field(...)
 
-class PaisesId(Paises, table=True):
+class Paises(PaisesBase, table=True):
     __table_args__ = (
         UniqueConstraint('nombre_pais', name='nombre_pais'),
     )

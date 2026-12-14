@@ -1,7 +1,15 @@
 from fastapi import APIRouter
-from backend.db.operaciones_tipoid import mostrar_tipos_id, mostrar_tipo_id, mostrar_tipos_id_borrads, crear_tipo_identificacion, borrar_tipo_id, restaurar_tipo_id
+
 from backend.db.db_config import Conversation
-from backend.models import TipoIdentificacion, TipoIdentificacionId
+from backend.db.operaciones_tipoid import (
+    borrar_tipo_id,
+    crear_tipo_identificacion,
+    mostrar_tipo_id,
+    mostrar_tipos_id,
+    mostrar_tipos_id_borrads,
+    restaurar_tipo_id,
+)
+from backend.models import TipoIdentificacionBase
 
 router = APIRouter()
 
@@ -22,7 +30,7 @@ async def get_tipo_id_borrados(session: Conversation):
 #-------------------------------------------------------------| POST |-------------------------------------------------------------
 
 @router.post("/tipos-id")
-async def post_tipo_id(tipo: TipoIdentificacion, session: Conversation):
+async def post_tipo_id(tipo: TipoIdentificacionBase, session: Conversation):
     return await crear_tipo_identificacion(tipo, session)
 
 #-------------------------------------------------------------| UPDATE |-------------------------------------------------------------

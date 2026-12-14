@@ -1,6 +1,7 @@
-from backend.models.Ciudades import CiudadesId
-from backend.models.Subdivisiones import SubdivisionesId
-from backend.models.Paises import PaisesId
+from backend.models.CiudadesBase import Ciudades
+from backend.models.PaisesBase import Paises
+from backend.models.SubdivisionesBase import Subdivisiones
+
 """
 1. que se cree con los datos correctos
 2. que al crear una ciudad por una subdivision que no existe, se lance una excepcion
@@ -24,20 +25,20 @@ from backend.models.Paises import PaisesId
 """
 class TestCiudades:
     def iniciaciones(self):
-        self.colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamentos")
-        self.ecuador = PaisesId(nombre_pais="Ecuador", nombre_subdivisiones="Provincias")
-        self.cundinamarca = SubdivisionesId(nombre_subdivision="cundinamarca", id_pais=1)
-        self.antioquia = SubdivisionesId(nombre_subdivision="Antioquia", id_pais=1)
-        self.eloro = SubdivisionesId(nombre_subdivision="El Oro", id_pais=2)
-        self.azuay = SubdivisionesId(nombre_subdivision="Azuay", id_pais=2)
-        self.bogota = CiudadesId(nombre_ciudad="Bogota", id_subdivision=1)
-        self.girardot = CiudadesId(nombre_ciudad="Girardot", id_subdivision=1)
-        self.medellin = CiudadesId(nombre_ciudad="Medellin", id_subdivision=2)
-        self.envigado = CiudadesId(nombre_ciudad="Envigado", id_subdivision=2)
-        self.machala = CiudadesId(nombre_ciudad="Machala", id_subdivision=3)
-        self.zaruma = CiudadesId(nombre_ciudad="Zaruma", id_subdivision=3)
-        self.cuenca = CiudadesId(nombre_ciudad="Cuenca", id_subdivision=4)
-        self.gualaceo = CiudadesId(nombre_ciudad="Gualaceo", id_subdivision=4)
+        self.colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamentos")
+        self.ecuador = Paises(nombre_pais="Ecuador", nombre_subdivisiones="Provincias")
+        self.cundinamarca = Subdivisiones(nombre_subdivision="cundinamarca", id_pais=1)
+        self.antioquia = Subdivisiones(nombre_subdivision="Antioquia", id_pais=1)
+        self.eloro = Subdivisiones(nombre_subdivision="El Oro", id_pais=2)
+        self.azuay = Subdivisiones(nombre_subdivision="Azuay", id_pais=2)
+        self.bogota = Ciudades(nombre_ciudad="Bogota", id_subdivision=1)
+        self.girardot = Ciudades(nombre_ciudad="Girardot", id_subdivision=1)
+        self.medellin = Ciudades(nombre_ciudad="Medellin", id_subdivision=2)
+        self.envigado = Ciudades(nombre_ciudad="Envigado", id_subdivision=2)
+        self.machala = Ciudades(nombre_ciudad="Machala", id_subdivision=3)
+        self.zaruma = Ciudades(nombre_ciudad="Zaruma", id_subdivision=3)
+        self.cuenca = Ciudades(nombre_ciudad="Cuenca", id_subdivision=4)
+        self.gualaceo = Ciudades(nombre_ciudad="Gualaceo", id_subdivision=4)
 
     def iniciaciones_json(self):
         self.bogota_json = {"nombre_ciudad": "Bogota", "id_subdivision": 1}

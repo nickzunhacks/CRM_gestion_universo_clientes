@@ -1,6 +1,5 @@
-from sqlalchemy import null
 
-from backend.models import IndustriaId
+from backend.models import Industria
 
 
 class TestIndustria:
@@ -33,7 +32,7 @@ class TestIndustria:
     # 2
 
     def test_borrar_borrado(self, client, session):
-        industria = IndustriaId(nombre_industria="Alimenticia y de bebida",activo=False)
+        industria = Industria(nombre_industria="Alimenticia y de bebida", activo=False)
         session.add(industria)
         session.commit()
         r = client.post('/industria-borrar', params={"id":1})
@@ -43,7 +42,7 @@ class TestIndustria:
 
     # 3
     def test_buscar_borrado(self, client, session):
-        industria = IndustriaId(nombre_industria="Alimenticia y de bebida", activo=False)
+        industria = Industria(nombre_industria="Alimenticia y de bebida", activo=False)
         session.add(industria)
         session.commit()
         r = client.get('/industria', params={"id":1})
@@ -60,8 +59,8 @@ class TestIndustria:
 
     # 5
     def test_mostrar_borrados(self, client, session):
-        industria1 = IndustriaId(nombre_industria="Alimenticia y de bebida", activo=False)
-        industria2 = IndustriaId(nombre_industria="Automotriz y de movilidad", activo=False)
+        industria1 = Industria(nombre_industria="Alimenticia y de bebida", activo=False)
+        industria2 = Industria(nombre_industria="Automotriz y de movilidad", activo=False)
         session.add(industria1)
         session.add(industria2)
         session.commit()
@@ -76,8 +75,8 @@ class TestIndustria:
 
     # 6
     def test_ningun_borrado(self, client, session):
-        industria1 = IndustriaId(nombre_industria="Alimenticia y de bebida")
-        industria2 = IndustriaId(nombre_industria="Automotriz y de movilidad")
+        industria1 = Industria(nombre_industria="Alimenticia y de bebida")
+        industria2 = Industria(nombre_industria="Automotriz y de movilidad")
         session.add(industria1)
         session.add(industria2)
         session.commit()
@@ -88,8 +87,8 @@ class TestIndustria:
 
     # 7
     def test_mostrar_registros(self, client, session):
-        industria1 = IndustriaId(nombre_industria="Alimenticia y de bebida")
-        industria2 = IndustriaId(nombre_industria="Automotriz y de movilidad")
+        industria1 = Industria(nombre_industria="Alimenticia y de bebida")
+        industria2 = Industria(nombre_industria="Automotriz y de movilidad")
         session.add(industria1)
         session.add(industria2)
         session.commit()
@@ -103,7 +102,7 @@ class TestIndustria:
 
     # 8
     def test_restaurar_registro(self, client, session):
-        industria1 = IndustriaId(nombre_industria="Alimenticia y de bebida", activo=False)
+        industria1 = Industria(nombre_industria="Alimenticia y de bebida", activo=False)
         session.add(industria1)
         session.commit()
         r = client.post('/industria-restaurar', params={"id":1})
@@ -121,7 +120,7 @@ class TestIndustria:
 
     # 9
     def test_dato_repetido(self, client, session):
-        industria = IndustriaId(nombre_industria="Alimenticia y de bebida", activo=True)
+        industria = Industria(nombre_industria="Alimenticia y de bebida", activo=True)
         session.add(industria)
         session.commit()
         industria1 = {"nombre_industria":"Alimenticia y de bebida"}

@@ -1,27 +1,35 @@
 from sqlmodel import Session
-from backend.models.Paises import Paises, PaisesId
-from backend.db.operaciones_genericas import crear, mostrar_todos, buscar_uno, borrar_uno, mostrar_borrados, restaurar_registro
+
+from backend.db.operaciones_genericas import (
+    borrar_uno,
+    buscar_uno,
+    crear,
+    mostrar_borrados,
+    mostrar_todos,
+    restaurar_registro,
+)
+from backend.models.PaisesBase import Paises, PaisesBase
 
 # operaciones post
 
-async def crear_pais(pais: Paises, session: Session) -> PaisesId | None:
-    return await crear(PaisesId, pais, session)
+async def crear_pais(pais: PaisesBase, session: Session) -> Paises | None:
+    return await crear(Paises, pais, session)
 
 # operaciones get
 
-async def mostrar_un_pais(id: int, session: Session) -> PaisesId | None:
-    return await buscar_uno(PaisesId, id, session)
+async def mostrar_un_pais(id: int, session: Session) -> Paises | None:
+    return await buscar_uno(Paises, id, session)
 
-async def mostrar_paises(session: Session) -> PaisesId | None:
-    return await mostrar_todos(PaisesId, session)
+async def mostrar_paises(session: Session) -> Paises | None:
+    return await mostrar_todos(Paises, session)
 
-async def mostrar_paises_borrados(session: Session) -> PaisesId | None:
-    return await mostrar_borrados(PaisesId, session)
+async def mostrar_paises_borrados(session: Session) -> Paises | None:
+    return await mostrar_borrados(Paises, session)
 
 # operaciones update
 
-async def borrar_pais(id: int, session: Session) -> PaisesId | None:
-    return await borrar_uno(PaisesId, id, session)
+async def borrar_pais(id: int, session: Session) -> Paises | None:
+    return await borrar_uno(Paises, id, session)
 
-async def restaurar_pais(id: int, session: Session) -> PaisesId | None:
-    return await restaurar_registro(PaisesId, id, session)
+async def restaurar_pais(id: int, session: Session) -> Paises | None:
+    return await restaurar_registro(Paises, id, session)

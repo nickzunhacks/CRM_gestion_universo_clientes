@@ -1,9 +1,10 @@
-from backend.models.Empresa import EmpresaId
 from datetime import date
 
-empresa1 = EmpresaId(pais_empresa=1, tipo_identificacion_empresa=1, numero_identificacion_empresa="0989432789432",
-                     razon_social="NICKZUN S.A.S", fecha_inicio_operaciones= date(2020, 9, 12)
-                     )
+from backend.models.EmpresaBase import Empresa
+
+empresa1 = Empresa(pais_empresa=1, tipo_identificacion_empresa=1, numero_identificacion_empresa="0989432789432",
+                   razon_social="NICKZUN S.A.S", fecha_inicio_operaciones= date(2020, 9, 12)
+                   )
 
 empresa1_json = {
     "pais_empresa": 1,

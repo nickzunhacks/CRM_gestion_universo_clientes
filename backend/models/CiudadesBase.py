@@ -1,11 +1,12 @@
-from sqlmodel import Field, SQLModel
 from sqlalchemy import UniqueConstraint
+from sqlmodel import Field, SQLModel
 
-class Ciudades(SQLModel):
+
+class CiudadesBase(SQLModel):
     nombre_ciudad: str = Field(...)
-    id_subdivision: int = Field(foreign_key='subdivisionesid.id_subdivision')
+    id_subdivision: int = Field(foreign_key='subdivisiones.id_subdivision')
 
-class CiudadesId(Ciudades, table=True):
+class Ciudades(CiudadesBase, table=True):
     __table_args__ = (
         UniqueConstraint('nombre_ciudad', name='uniq_nombre_ciudad'),
     )

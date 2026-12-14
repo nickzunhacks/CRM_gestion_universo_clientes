@@ -1,5 +1,5 @@
-from backend.models.Subdivisiones import SubdivisionesId
-from backend.models.Paises import PaisesId
+from backend.models.PaisesBase import Paises
+from backend.models.SubdivisionesBase import Subdivisiones
 
 """
 pruebas subdivisiones
@@ -30,14 +30,14 @@ class TestSubdivisiones:
 
         # el manejo de error debe arrojar un codigo 422 de Unprocessable Entity ya que la clave foranea no existe
         assert r.status_code == 422
-        assert r.json()["detail"] == f"la clave foranea id_pais no tiene registro con el valor 1"
+        assert r.json()["detail"] == "la clave foranea id_pais no tiene registro con el valor 1"
 
     # 2
     def test_subdivision_pais_existente(self, client, session):
 
         # Ahora si agregamos un pais antes de agregar una subdivision
         subdivision = {"nombre_subdivision": "Cundinamarca", "id_pais": 1}
-        pais = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
+        pais = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
         session.add(pais)
         session.commit()
 
@@ -51,7 +51,7 @@ class TestSubdivisiones:
 
     # 3
     def test_subdivision_pais_borrado(self, client, session):
-        pais = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento", activo=False)
+        pais = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento", activo=False)
         session.add(pais)
         session.commit()
         arauca = {"nombre_subdivision": "Arauca", "id_pais": 1}
@@ -62,10 +62,10 @@ class TestSubdivisiones:
 
     # 4
     def test_borrar_subdivision_borrada(self, client, session):
-        pais = PaisesId(nombre_pais="Argentina", nombre_subdivisiones="Pronvincia")
+        pais = Paises(nombre_pais="Argentina", nombre_subdivisiones="Pronvincia")
         session.add(pais)
         session.commit()
-        subdivion = SubdivisionesId(nombre_subdivision="Fomosa", id_pais=1, activo=False)
+        subdivion = Subdivisiones(nombre_subdivision="Fomosa", id_pais=1, activo=False)
         session.add(subdivion)
         session.commit()
         r = client.post("/subdivision-borrar", params={"id":1})
@@ -76,8 +76,8 @@ class TestSubdivisiones:
     # 5
     def test_buscar_subdivision_borrada(self, client, session):
 
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
-        cundinamarca = SubdivisionesId(nombre_subdivision="Cundinamarca", id_pais=1, activo=False)
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
+        cundinamarca = Subdivisiones(nombre_subdivision="Cundinamarca", id_pais=1, activo=False)
         session.add(colombia)
         session.add(cundinamarca)
         session.commit()
@@ -97,9 +97,9 @@ class TestSubdivisiones:
 
     # 7
     def test_subdivisiones_borradas(self, client, session):
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
-        bogota = SubdivisionesId(nombre_subdivision="Distrito Capital", id_pais=1, activo=False)
-        antioquia = SubdivisionesId(nombre_subdivision="Antioquia", id_pais=1, activo=False)
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
+        bogota = Subdivisiones(nombre_subdivision="Distrito Capital", id_pais=1, activo=False)
+        antioquia = Subdivisiones(nombre_subdivision="Antioquia", id_pais=1, activo=False)
         session.add_all([colombia, bogota, antioquia])
         session.commit()
         r = client.get("/subdivisiones-borradas")
@@ -110,9 +110,9 @@ class TestSubdivisiones:
 
     # 8
     def test_sin_borrados(self, client, session):
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
-        bogota = SubdivisionesId(nombre_subdivision="Distrito Capital", id_pais=1)
-        antioquia = SubdivisionesId(nombre_subdivision="Antioquia", id_pais=1)
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
+        bogota = Subdivisiones(nombre_subdivision="Distrito Capital", id_pais=1)
+        antioquia = Subdivisiones(nombre_subdivision="Antioquia", id_pais=1)
         session.add_all([colombia, bogota, antioquia])
         session.commit()
         r = client.get("/subdivisiones-borradas")
@@ -122,9 +122,9 @@ class TestSubdivisiones:
 
     # 9
     def test_mostrar_subdivisiones(self, client, session):
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
-        bogota = SubdivisionesId(nombre_subdivision="Distrito Capital", id_pais=1)
-        antioquia = SubdivisionesId(nombre_subdivision="Antioquia", id_pais=1)
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
+        bogota = Subdivisiones(nombre_subdivision="Distrito Capital", id_pais=1)
+        antioquia = Subdivisiones(nombre_subdivision="Antioquia", id_pais=1)
         session.add_all([colombia, bogota, antioquia])
         session.commit()
         r = client.get("/subdivisiones")
@@ -135,8 +135,8 @@ class TestSubdivisiones:
 
     # 10
     def test_restuarar_subdivisiones(self, client, session):
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
-        bogota = SubdivisionesId(nombre_subdivision="Distrito Capital", id_pais=1, activo=False)
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
+        bogota = Subdivisiones(nombre_subdivision="Distrito Capital", id_pais=1, activo=False)
         session.add_all([colombia, bogota])
         session.commit()
         r = client.post("/subdivisiones-restaurar", params={"id":1})
@@ -150,8 +150,8 @@ class TestSubdivisiones:
 
     # 11
     def test_subdivision_repetida(self, client, session):
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
-        bogota = SubdivisionesId(nombre_subdivision="Distrito Capital", id_pais=1)#, activo=False)
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
+        bogota = Subdivisiones(nombre_subdivision="Distrito Capital", id_pais=1)#, activo=False)
         session.add_all([colombia, bogota])
         session.commit()
         bogota_repetido = {"nombre_subdivision":"Distrito Capital", "id_pais":1}
@@ -163,12 +163,12 @@ class TestSubdivisiones:
     # 12
     def test_buscar_subdivisiones_por_pais(self, client, session):
 
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
-        ecuador = PaisesId(nombre_pais="Ecuador", nombre_subdivisiones="Provincia")
-        cundinamarca = SubdivisionesId(nombre_subdivision="Cundinamarca", id_pais=1)
-        antioquia = SubdivisionesId(nombre_subdivision="Antioquia", id_pais=1)
-        azuay = SubdivisionesId(nombre_subdivision="Azuay", id_pais=2)
-        bolivar = SubdivisionesId(nombre_subdivision="Bolivar", id_pais=2)
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
+        ecuador = Paises(nombre_pais="Ecuador", nombre_subdivisiones="Provincia")
+        cundinamarca = Subdivisiones(nombre_subdivision="Cundinamarca", id_pais=1)
+        antioquia = Subdivisiones(nombre_subdivision="Antioquia", id_pais=1)
+        azuay = Subdivisiones(nombre_subdivision="Azuay", id_pais=2)
+        bolivar = Subdivisiones(nombre_subdivision="Bolivar", id_pais=2)
 
         session.add_all([colombia, ecuador, cundinamarca, antioquia, azuay, bolivar])
         session.commit()
@@ -194,12 +194,12 @@ class TestSubdivisiones:
 
     # 13
     def test_buscar_divisiones_por_pais_inexistente(self, client, session):
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
-        ecuador = PaisesId(nombre_pais="Ecuador", nombre_subdivisiones="Provincia")
-        cundinamarca = SubdivisionesId(nombre_subdivision="Cundinamarca", id_pais=1)
-        antioquia = SubdivisionesId(nombre_subdivision="Antioquia", id_pais=1)
-        azuay = SubdivisionesId(nombre_subdivision="Azuay", id_pais=2)
-        bolivar = SubdivisionesId(nombre_subdivision="Bolivar", id_pais=2)
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
+        ecuador = Paises(nombre_pais="Ecuador", nombre_subdivisiones="Provincia")
+        cundinamarca = Subdivisiones(nombre_subdivision="Cundinamarca", id_pais=1)
+        antioquia = Subdivisiones(nombre_subdivision="Antioquia", id_pais=1)
+        azuay = Subdivisiones(nombre_subdivision="Azuay", id_pais=2)
+        bolivar = Subdivisiones(nombre_subdivision="Bolivar", id_pais=2)
 
         session.add_all([colombia, ecuador, cundinamarca, antioquia, azuay, bolivar])
         session.commit()
@@ -211,9 +211,9 @@ class TestSubdivisiones:
 
     # 14
     def test_buscar_subdivisiones_por_pais_borrado(self, client, session):
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento", activo=False)
-        cundinamarca = SubdivisionesId(nombre_subdivision="Cundinamarca", id_pais=1)
-        antioquia = SubdivisionesId(nombre_subdivision="Antioquia", id_pais=1)
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento", activo=False)
+        cundinamarca = Subdivisiones(nombre_subdivision="Cundinamarca", id_pais=1)
+        antioquia = Subdivisiones(nombre_subdivision="Antioquia", id_pais=1)
         session.add_all([colombia, cundinamarca, antioquia])
         session.commit()
         r = client.get("/subdivisiones-pais", params={"pais":1})

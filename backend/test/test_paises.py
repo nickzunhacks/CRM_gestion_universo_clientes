@@ -1,4 +1,5 @@
-from backend.models.Paises import Paises, PaisesId
+from backend.models.PaisesBase import Paises
+
 
 class TestPaises:
 
@@ -22,13 +23,13 @@ class TestPaises:
         assert r.status_code == 200
         assert res["nombre_pais"] == "Colombia"
         assert res["nombre_subdivisiones"] == "Departamento"
-        pais_creado = session.get(PaisesId, 1)
+        pais_creado = session.get(Paises, 1)
         assert pais_creado.nombre_pais == "Colombia"
         assert pais_creado.nombre_subdivisiones == "Departamento"
 
     # 2
     def test_borrar_pais(self, client, session):
-        ecuador = PaisesId(nombre_pais="Ecuador", nombre_subdivisiones="provincia", activo=False)
+        ecuador = Paises(nombre_pais="Ecuador", nombre_subdivisiones="provincia", activo=False)
         session.add(ecuador)
         session.commit()
         r = client.post("/paises-borrar", params={"id":1})
@@ -38,7 +39,7 @@ class TestPaises:
 
     # 3
     def test_buscar_borrado(self, client, session):
-        panama = PaisesId(nombre_pais="Panama", nombre_subdivisiones="estado", activo=False)
+        panama = Paises(nombre_pais="Panama", nombre_subdivisiones="estado", activo=False)
         session.add(panama)
         session.commit()
         r = client.get("/pais", params={"id":1})
@@ -55,10 +56,10 @@ class TestPaises:
 
     # 5
     def test_paises_borrados(self, client, session):
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="departamento", activo=False)
-        ecuador = PaisesId(nombre_pais="Ecuador", nombre_subdivisiones="provincia", activo=False)
-        panama = PaisesId(nombre_pais="Panama", nombre_subdivisiones="estado", activo=False)
-        peru = PaisesId(nombre_pais="Peru", nombre_subdivisiones="departamento", activo=False)
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="departamento", activo=False)
+        ecuador = Paises(nombre_pais="Ecuador", nombre_subdivisiones="provincia", activo=False)
+        panama = Paises(nombre_pais="Panama", nombre_subdivisiones="estado", activo=False)
+        peru = Paises(nombre_pais="Peru", nombre_subdivisiones="departamento", activo=False)
 
         session.add(colombia)
         session.add(ecuador)
@@ -76,10 +77,10 @@ class TestPaises:
 
     # 6
     def test_no_borrados(self, client, session):
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="departamento")
-        ecuador = PaisesId(nombre_pais="Ecuador", nombre_subdivisiones="provincia")
-        panama = PaisesId(nombre_pais="Panama", nombre_subdivisiones="estado")
-        peru = PaisesId(nombre_pais="Peru", nombre_subdivisiones="departamento")
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="departamento")
+        ecuador = Paises(nombre_pais="Ecuador", nombre_subdivisiones="provincia")
+        panama = Paises(nombre_pais="Panama", nombre_subdivisiones="estado")
+        peru = Paises(nombre_pais="Peru", nombre_subdivisiones="departamento")
         session.add(colombia)
         session.add(ecuador)
         session.add(panama)
@@ -92,10 +93,10 @@ class TestPaises:
 
     # 7
     def test_mostrar_todos_paises(self, client, session):
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="departamento")
-        ecuador = PaisesId(nombre_pais="Ecuador", nombre_subdivisiones="provincia")
-        panama = PaisesId(nombre_pais="Panama", nombre_subdivisiones="estado")
-        peru = PaisesId(nombre_pais="Peru", nombre_subdivisiones="departamento")
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="departamento")
+        ecuador = Paises(nombre_pais="Ecuador", nombre_subdivisiones="provincia")
+        panama = Paises(nombre_pais="Panama", nombre_subdivisiones="estado")
+        peru = Paises(nombre_pais="Peru", nombre_subdivisiones="departamento")
         session.add(colombia)
         session.add(ecuador)
         session.add(panama)
@@ -112,7 +113,7 @@ class TestPaises:
 
     # 8
     def test_restaurar_pais(self, client, session):
-        noruega = PaisesId(nombre_pais="Noruega",  nombre_subdivisiones="Fylker",activo=False)
+        noruega = Paises(nombre_pais="Noruega", nombre_subdivisiones="Fylker", activo=False)
         session.add(noruega)
         session.commit()
 
@@ -128,7 +129,7 @@ class TestPaises:
 
     # 9
     def test_pais_repetido(self, client, session):
-        portugal = PaisesId(nombre_pais="Portugal", nombre_subdivisiones="Distrito")
+        portugal = Paises(nombre_pais="Portugal", nombre_subdivisiones="Distrito")
         portugal_repetido = {"nombre_pais":"Portugal", "nombre_subdivisiones":"Distrito"}
         session.add(portugal)
         session.commit()

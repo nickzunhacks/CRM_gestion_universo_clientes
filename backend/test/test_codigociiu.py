@@ -1,6 +1,6 @@
-from backend.models.CodigoCiiu import CodigoCiiuId
-from backend.models.Paises import PaisesId
-from backend.models.Industria import IndustriaId
+from backend.models.CodigoCiiuBase import CodigoCiiu
+from backend.models.IndustriaBase import Industria
+from backend.models.PaisesBase import Paises
 
 """
 pruebas
@@ -30,17 +30,17 @@ pruebas
 class TestCodigosCiiu:
 
     def cargar_db(self, session):
-        colombia = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamentos")
-        ecuador = PaisesId(nombre_pais="Ecuador", nombre_subdivisiones="Provincias")
-        agricola = IndustriaId(nombre_industria="Sector Agricola")
-        comercio = IndustriaId(nombre_industria="comercio al por mayor")
-        carne = IndustriaId(nombre_industria="Industrias manufactureras (Elaboración de productos alimenticios)")
+        colombia = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamentos")
+        ecuador = Paises(nombre_pais="Ecuador", nombre_subdivisiones="Provincias")
+        agricola = Industria(nombre_industria="Sector Agricola")
+        comercio = Industria(nombre_industria="comercio al por mayor")
+        carne = Industria(nombre_industria="Industrias manufactureras (Elaboración de productos alimenticios)")
         session.add_all([colombia, ecuador, agricola, comercio, carne])
         session.commit()
-        cultivo_cereales = CodigoCiiuId(id_pais=1, codigo_ciiu="0111", descripcion="Cultivo de cereales (excepto arroz), legumbres y semillas oleaginosas", id_industria=1)
-        cultivo_arroz = CodigoCiiuId(id_pais=1, codigo_ciiu="0112", descripcion="Cultivo de arroz", id_industria=1)
-        cultivo_raices = CodigoCiiuId(id_pais=1, codigo_ciiu="0113", descripcion="Cultivo de hortalizas, raíces y tubérculos", id_industria=1)
-        venta_quimicos = CodigoCiiuId(id_pais=2, codigo_ciiu="G4669.12", descripcion="Venta al por mayor de abonos y productos químicos de uso agrícola", id_industria=2)
+        cultivo_cereales = CodigoCiiu(id_pais=1, codigo_ciiu="0111", descripcion="Cultivo de cereales (excepto arroz), legumbres y semillas oleaginosas", id_industria=1)
+        cultivo_arroz = CodigoCiiu(id_pais=1, codigo_ciiu="0112", descripcion="Cultivo de arroz", id_industria=1)
+        cultivo_raices = CodigoCiiu(id_pais=1, codigo_ciiu="0113", descripcion="Cultivo de hortalizas, raíces y tubérculos", id_industria=1)
+        venta_quimicos = CodigoCiiu(id_pais=2, codigo_ciiu="G4669.12", descripcion="Venta al por mayor de abonos y productos químicos de uso agrícola", id_industria=2)
         session.add_all([cultivo_cereales, cultivo_arroz, cultivo_raices, venta_quimicos])
         session.commit()
 
@@ -104,7 +104,7 @@ class TestCodigosCiiu:
 
         # el manejo de error debe arrojar un codigo 422 de Unprocessable Entity ya que la clave foranea no existe
         assert r.status_code == 422
-        assert r.json()["detail"] == f"la clave foranea id_pais no tiene registro con el valor 1"
+        assert r.json()["detail"] == "la clave foranea id_pais no tiene registro con el valor 1"
 
     # 3. que al crear un codigo por una industria que no existe, se lance una excepcion
     def test_codigo_industria_no_existente(self, session, client):
@@ -115,11 +115,11 @@ class TestCodigosCiiu:
 
         # el manejo de error debe arrojar un codigo 422 de Unprocessable Entity ya que la clave foranea no existe
         assert r.status_code == 422
-        assert r.json()["detail"] == f"la clave foranea id_industria no tiene registro con el valor 9"
+        assert r.json()["detail"] == "la clave foranea id_industria no tiene registro con el valor 9"
 
     # 4. que al intentar crear un codigo con pais borrado, salga un exepcion
     def test_codigo_pais_borrado(self, client, session):
-        pais = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento", activo=False)
+        pais = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento", activo=False)
         session.add(pais)
         session.commit()
         codigo = self.cargar_json()[0]
@@ -130,8 +130,8 @@ class TestCodigosCiiu:
 
     # 5. que al intentar crear un codigo con industria borrada, salga un exepcion
     def test_codigo_industria_borrado(self, client, session):
-        pais = PaisesId(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
-        industria = IndustriaId(nombre_industria="Industria", activo=False)
+        pais = Paises(nombre_pais="Colombia", nombre_subdivisiones="Departamento")
+        industria = Industria(nombre_industria="Industria", activo=False)
         session.add_all([pais, industria])
         session.commit()
         codigo = self.cargar_json()[0]
@@ -143,7 +143,7 @@ class TestCodigosCiiu:
     # 6. que se muestre la excepcion si se encuentra borrado y se quiere borrar
     def test_borrar_codigo_borrado(self, client, session):
         self.cargar_db(session)
-        codigo = session.get(CodigoCiiuId, 1)
+        codigo = session.get(CodigoCiiu, 1)
         codigo.activo = False
         session.commit()
         r = client.post("/codigo-ciiu-borrar", params={"id":1})
@@ -154,7 +154,7 @@ class TestCodigosCiiu:
     # 7. que se muestre la excepcion si se busca un registro borrado
     def test_buscar_codigo_borrado(self, client, session):
         self.cargar_db(session)
-        codigo = session.get(CodigoCiiuId, 1)
+        codigo = session.get(CodigoCiiu, 1)
         codigo.activo = False
         session.commit()
 
@@ -174,8 +174,8 @@ class TestCodigosCiiu:
     # 9. que muestre las borrados
     def test_codigos_borradas(self, client, session):
         self.cargar_db(session)
-        codigo = session.get(CodigoCiiuId, 1)
-        codigo2 = session.get(CodigoCiiuId, 2)
+        codigo = session.get(CodigoCiiu, 1)
+        codigo2 = session.get(CodigoCiiu, 2)
         codigo.activo = False
         codigo2.activo = False
         session.commit()
@@ -204,7 +204,7 @@ class TestCodigosCiiu:
     # 12. que al restaurar un registro su estado "activo" sea true
     def test_codigos_restaurar(self, client, session):
         self.cargar_db(session)
-        codigo = session.get(CodigoCiiuId, 1)
+        codigo = session.get(CodigoCiiu, 1)
         codigo.activo = False
         session.commit()
         r = client.post("/codigo-ciiu-restaurar", params={"id":1})
@@ -217,7 +217,7 @@ class TestCodigosCiiu:
     def test_codigo_repetido(self, client, session):
         self.cargar_db(session)
         repetido = self.cargar_json()[0]
-        en_db = session.get(CodigoCiiuId, 1)
+        en_db = session.get(CodigoCiiu, 1)
         print(en_db)
         print(repetido)
         r = client.post("/codigo-ciiu", json=repetido)

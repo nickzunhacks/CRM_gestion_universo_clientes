@@ -1,10 +1,11 @@
-from sqlmodel import SQLModel, Field
 from sqlalchemy import UniqueConstraint
+from sqlmodel import Field, SQLModel
 
-class TipoIdentificacion(SQLModel):
+
+class TipoIdentificacionBase(SQLModel):
     nombre_tipo_identificacion: str = Field(...)
 
-class TipoIdentificacionId(TipoIdentificacion, table=True):
+class TipoIdentificacion(TipoIdentificacionBase, table=True):
     __table_args__ = (
         UniqueConstraint('nombre_tipo_identificacion', name='unique_tipo_identificacion_id'),
     )

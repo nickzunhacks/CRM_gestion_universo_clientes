@@ -1,5 +1,11 @@
 from sqlmodel import Session, select
-from backend.ErrorHander import RegistroBorrado, NoExiteForanea, NoExisteColumna, RegistrosNoBorrados, NoExiste
+
+from backend.ErrorHander import (
+    NoExiste,
+    NoExiteForanea,
+    RegistroBorrado,
+    RegistrosNoBorrados,
+)
 
 #-------------------------------------------------------------| POST |-------------------------------------------------------------
 

@@ -1,10 +1,17 @@
 from fastapi import APIRouter
 from sqlalchemy.exc import IntegrityError
 
-from backend.models.Paises import Paises
 from backend.db.db_config import Conversation
+from backend.db.operaciones_paises import (
+    borrar_pais,
+    crear_pais,
+    mostrar_paises,
+    mostrar_paises_borrados,
+    mostrar_un_pais,
+    restaurar_pais,
+)
 from backend.ErrorHander import DatosRepetidos
-from backend.db.operaciones_paises import crear_pais, mostrar_paises, mostrar_paises_borrados, mostrar_un_pais, borrar_pais, restaurar_pais
+from backend.models.PaisesBase import PaisesBase
 
 router = APIRouter()
 
@@ -27,7 +34,7 @@ async def get_paises_borrados(session: Conversation):
 #-------------------------------------------------------------| POST |-------------------------------------------------------------
 
 @router.post("/paises")
-async def post_paises(pais: Paises, session: Conversation):
+async def post_paises(pais: PaisesBase, session: Conversation):
     try:
         return await crear_pais(pais, session)
     except IntegrityError:
@@ -36,7 +43,7 @@ async def post_paises(pais: Paises, session: Conversation):
 #-------------------------------------------------------------| UPDATE |-------------------------------------------------------------
 
 @router.post("/paises-borrar")
-async def post_paises(id: int, session: Conversation):
+async def post_paises_borrar(id: int, session: Conversation):
     return await borrar_pais(id,session)
 
 @router.post("/pais-recuperar")
