@@ -1,8 +1,15 @@
-from fastapi import APIRouter, HTTPException
-from sqlalchemy.exc import IntegrityError
-from backend.models.Empresa import Empresa
+from fastapi import APIRouter
+
 from backend.db.db_config import Conversation
-from backend.db.operaciones_empresa import crear_empresa, mostrar_empresas, borrar_empresa, mostrar_empresas_borradas, mostrar_una_empresa, restaurar_empresa
+from backend.db.operaciones_empresa import (
+    borrar_empresa,
+    crear_empresa,
+    mostrar_empresas,
+    mostrar_empresas_borradas,
+    mostrar_una_empresa,
+    restaurar_empresa,
+)
+from backend.models.EmpresaBase import EmpresaBase
 
 router = APIRouter()
 
@@ -23,7 +30,7 @@ async def get_empresas_borradas(session: Conversation):
 #-------------------------------------------------------------| POST |-------------------------------------------------------------
 
 @router.post("/empresa")
-async def post_empresa(empresa: Empresa, session: Conversation):
+async def post_empresa(empresa: EmpresaBase, session: Conversation):
     return await crear_empresa(empresa, session)
 
 #-------------------------------------------------------------| UPDATE |-------------------------------------------------------------
