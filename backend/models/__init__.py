@@ -1,8 +1,7 @@
-from .Empresa import EmpresaId, Empresa
-from .Ciudades import CiudadesId, Ciudades
-from .CodigoCiiu import CodigoCiiuId, CodigoCiiu
-from .EstadosLegales import EstadosLegalesId, EstadosLegales
-from .Industria import IndustriaId, Industria
-from .Paises import PaisesId, Paises
-from .Subdivisiones import SubdivisionesId, Subdivisiones
-from .TipoIdentificacion import TipoIdentificacionId, TipoIdentificacion
+from .CiudadesBase import Ciudades, CiudadesBase
+from .CodigoCiiuBase import CodigoCiiu, CodigoCiiuBase
+from .EmpresaBase import EmpresaBase, Empresa
+from .IndustriaBase import Industria, IndustriaBase
+from .PaisesBase import Paises, PaisesBase
+from .SubdivisionesBase import Subdivisiones, SubdivisionesBase
+from .TipoIdentificacionBase import TipoIdentificacion, TipoIdentificacionBase
