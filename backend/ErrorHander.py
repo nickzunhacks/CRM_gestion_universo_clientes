@@ -13,7 +13,7 @@ class DatosRepetidos(ErroresNegocio):
 
 class NoExiteForanea(ErroresNegocio):
     status_code = 422
-    def __init__(self, valor: str, foranea: str):
+    def __init__(self, valor: int, foranea: str):
         super().__init__(f"la clave foranea {foranea} no tiene registro con el valor {valor}")
 
 class NoExisteColumna(ErroresNegocio):
