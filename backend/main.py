@@ -10,6 +10,9 @@ from backend.endpoints import (
     paises,
     subdivisiones,
     tipo_identificacion,
+    plan_comercial,
+    persona,
+    perfilamiento
 )
 from backend.ErrorHander import ErroresNegocio
 
@@ -33,3 +36,6 @@ app.include_router(subdivisiones.router)
 app.include_router(industria.router)
 app.include_router(tipo_identificacion.router)
 app.include_router(codigo_ciiu.router)
+app.include_router(plan_comercial.router)
+app.include_router(persona.router)
+app.include_router(perfilamiento.router)
