@@ -20,6 +20,8 @@ async def crear_con_foreign(tabla_guardar, validaciones: dict, datos, session: S
 
     for foreign, tabla in validaciones.items():
         valor = getattr(datos, foreign)
+        if not valor:
+            pass
         if await buscar_uno(tabla, valor, session) is None:
             raise NoExiteForanea(valor=valor, foranea=foreign)
 
