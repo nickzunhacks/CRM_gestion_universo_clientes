@@ -9,7 +9,7 @@ from backend.db.operaciones_industria import (
     mostrar_una_industria,
     restautrar_industria,
 )
-from backend.models import IndustriaBase
+from backend.models.IndustriaBase import IndustriaBase
 
 router = APIRouter()
 
